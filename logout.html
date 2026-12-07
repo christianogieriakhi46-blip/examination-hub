@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Logout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/logout.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html" class="active"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>You're doing great. Keep going!</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search for anything...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" id="topAvatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span id="topName" data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="card logout-card">
+
+        <div id="confirmView">
+          <div class="illus" aria-hidden="true">
+            <div class="blob"></div>
+            <i class="fa-solid fa-seedling plant"></i>
+            <div class="pot"></div>
+            <div class="frame"></div>
+            <div class="door"><span><i class="fa-solid fa-arrow-right"></i></span></div>
+            <div class="ground"></div>
+          </div>
+          <h1>Are you sure you want to logout?</h1>
+          <p>You will be signed out of your account and will need to log in again to access your dashboard and other features.</p>
+          <div class="actions">
+            <button class="out-btn outline" id="cancelBtn"><i class="fa-solid fa-arrow-left"></i> Cancel</button>
+            <button class="out-btn solid" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+          </div>
+        </div>
+
+        <div id="doneView" hidden>
+          <div class="done-icon"><i class="fa-solid fa-check"></i></div>
+          <h1>You have been logged out</h1>
+          <p>See you next time! Taking you back to the login page...</p>
+          <a href="login.html" class="out-btn solid">Go to Login now</a>
+        </div>
+
+      </section>
+    </main>
+
+    <footer class="page-foot">&copy; 2026 ExamHub. All rights reserved.</footer>
+  </div>
+
+  <script src="js/logout.js"></script>
+</body>
+</html>

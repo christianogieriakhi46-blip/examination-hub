@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html" class="active"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>Your hard work today builds a brighter tomorrow.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search for anything...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" id="topAvatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span id="topName" data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Profile header -->
+      <section class="profile-hero">
+        <div class="hero-avatar">
+          <div class="big-avatar" id="bigAvatar"><i class="fa-solid fa-user"></i></div>
+          <label class="cam-btn" title="Change photo"><i class="fa-solid fa-camera"></i>
+            <input type="file" id="photoInput" accept="image/*" hidden>
+          </label>
+        </div>
+        <div class="hero-info">
+          <h1><span id="heroName"></span> <span class="active-badge">Active</span></h1>
+          <p>Student ID: <span id="heroId"></span></p>
+          <p><i class="fa-solid fa-envelope"></i><span id="heroEmail"></span></p>
+          <p><i class="fa-solid fa-location-dot"></i><span id="heroLocation"></span></p>
+        </div>
+        <div class="journey">
+          <h3>Your Journey So Far</h3>
+          <div class="journey-row">
+            <div><strong id="jExams">0</strong><small>Exams Taken</small></div>
+            <div><strong id="jAvg">0%</strong><small>Average Score</small></div>
+            <i class="fa-solid fa-arrow-trend-up journey-icon"></i>
+          </div>
+        </div>
+      </section>
+
+      <div class="profile-grid">
+
+        <div class="col">
+          <section class="card">
+            <div class="card-head">
+              <h3><i class="fa-solid fa-user"></i>Personal Details</h3>
+              <button class="btn-sm" id="editBtn"><i class="fa-solid fa-pen"></i> Edit Profile</button>
+            </div>
+            <dl class="details" id="details"></dl>
+          </section>
+
+          <section class="card">
+            <h3 class="sec-title"><i class="fa-solid fa-lock"></i>Change Password</h3>
+            <p class="sub">Keep your account secure by using a strong password.</p>
+            <form id="pwForm" novalidate>
+              <div class="pw-field"><i class="fa-solid fa-lock"></i><input type="password" id="curPw" placeholder="Current Password" autocomplete="current-password"></div>
+              <div class="pw-field"><i class="fa-solid fa-lock"></i><input type="password" id="newPw" placeholder="New Password" autocomplete="new-password"></div>
+              <div class="pw-field"><i class="fa-solid fa-lock"></i><input type="password" id="confPw" placeholder="Confirm New Password" autocomplete="new-password"></div>
+              <small class="form-error" id="pwError"></small>
+              <button type="submit" class="btn full"><i class="fa-solid fa-lock"></i> Update Password</button>
+            </form>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <h3 class="sec-title"><i class="fa-solid fa-chart-simple"></i>Account Statistics</h3>
+            <div class="stat-tiles">
+              <div class="tile t-blue"><i class="fa-solid fa-clipboard-list"></i><strong id="stTaken">0</strong><small>Exams Taken</small></div>
+              <div class="tile t-green"><i class="fa-solid fa-circle-check"></i><strong id="stPassed">0</strong><small>Passed</small></div>
+              <div class="tile t-red"><i class="fa-solid fa-circle-xmark"></i><strong id="stFailed">0</strong><small>Failed</small></div>
+              <div class="tile t-sky"><i class="fa-solid fa-star"></i><strong id="stAvg">0%</strong><small>Avg. Score</small></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h3><i class="fa-regular fa-clock"></i>Recent Activity</h3>
+              <a href="results.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <ul class="activity" id="activity"></ul>
+          </section>
+
+          <section class="card">
+            <h3 class="sec-title"><i class="fa-solid fa-gear"></i>Preferences</h3>
+            <ul class="prefs">
+              <li><div><b>Notification Settings</b><small>Get notified about new exams, results and more.</small></div><label class="switch"><input type="checkbox" data-pref="notifications"><span></span></label></li>
+              <li><div><b>Email Updates</b><small>Receive study tips and latest updates.</small></div><label class="switch"><input type="checkbox" data-pref="emailUpdates"><span></span></label></li>
+              <li><div><b>Dark Mode</b><small>Switch between light and dark mode.</small></div><label class="switch"><input type="checkbox" data-pref="darkMode"><span></span></label></li>
+            </ul>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit profile modal -->
+  <div class="modal" id="editModal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="editClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h3>Edit Profile</h3>
+      <form id="editForm" class="edit-form" novalidate>
+        <label>Full Name<input type="text" name="name"></label>
+        <label>Email Address<input type="email" name="email"></label>
+        <label>Phone Number<input type="tel" name="phone"></label>
+        <label>Location<input type="text" name="location"></label>
+        <label>Date of Birth<input type="date" name="dob"></label>
+        <label>Gender<select name="gender"><option>Male</option><option>Female</option><option>Other</option></select></label>
+        <small class="form-error" id="editError"></small>
+        <button type="submit" class="btn full">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>

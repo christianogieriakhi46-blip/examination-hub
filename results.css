@@ -1,0 +1,90 @@
+/* =========================================================
+   results.css: Results page only.
+   Contents: 1. Back button  2. Summary  3. Stat cards  4. Charts
+             5. Tip & empty state  6. Responsive
+   ========================================================= */
+
+/* ---------- 1. Back button ---------- */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 20px; margin-bottom: 18px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  font-weight: 500;
+}
+.back-btn:hover { color: var(--link); }
+
+/* ---------- 2. Summary ---------- */
+.summary { display: flex; align-items: center; gap: 30px; padding: 24px 30px; margin-bottom: 20px; }
+.ring, .donut { position: relative; flex-shrink: 0; }
+.ring { width: 210px; }
+.ring svg, .donut svg { display: block; width: 100%; transform: rotate(-90deg); }
+.ring-bg, .donut-bg { fill: none; stroke: var(--border); stroke-width: 16; }
+.ring-fill { fill: none; stroke: #1fa35c; stroke-width: 16; stroke-linecap: round; stroke-dasharray: 0 999; transition: stroke-dasharray 1s; }
+.ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ring-text strong { font-size: 2.8rem; line-height: 1; }
+.ring-text small { color: var(--muted); font-size: 1rem; margin-top: 4px; }
+
+.verdict { flex: 1; text-align: center; padding: 0 30px; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.verdict-icon {
+  width: 58px; height: 58px; margin: 0 auto 10px;
+  display: grid; place-items: center;
+  border-radius: 50%; background: #1fa35c; color: #fff; font-size: 1.6rem;
+}
+.verdict-icon.warn { background: #f59e0b; }
+.verdict-icon.fail { background: #e5303f; }
+.verdict h2 { font-size: 2rem; }
+.verdict p { color: var(--muted); margin: 6px 0 18px; }
+
+.exam-info { list-style: none; flex: 1.1; display: grid; gap: 14px; padding: 22px; background: var(--tint); border-radius: 14px; }
+.exam-info li { display: grid; grid-template-columns: 24px 100px 1fr; align-items: center; gap: 10px; font-size: .95rem; }
+.exam-info i { color: var(--link); font-size: 1.1rem; }
+.exam-info span { color: var(--muted); }
+
+/* ---------- 3. Stat cards ---------- */
+.stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.stat-card { display: flex; align-items: center; gap: 16px; padding: 18px 22px; }
+.stat-card small { display: block; color: var(--text); }
+.stat-card strong { font-size: 1.9rem; line-height: 1.2; }
+.stat-card strong.purple { color: var(--link); }
+.s-icon { width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; border-radius: 50%; color: #fff; font-size: 1.4rem; }
+.s-icon.green { background: #1fa35c; } .s-icon.red { background: #e5303f; }
+.s-icon.grey { background: #9b98b8; }  .s-icon.gold { background: #f5b400; }
+
+/* ---------- 4. Charts ---------- */
+.charts { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 20px; }
+.line-chart { width: 100%; display: block; }
+.line-chart text { font-family: 'Poppins', sans-serif; font-size: 13px; fill: var(--text); }
+.breakdown { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 6px 0; flex-wrap: wrap; }
+.donut { width: 190px; }
+.donut .ring-text strong { font-size: 2.2rem; }
+.legend-list { list-style: none; display: grid; gap: 16px; min-width: 180px; }
+.legend-list li { display: flex; align-items: center; gap: 10px; }
+.legend-list b { margin-left: auto; }
+.legend-list .dot { width: 14px; height: 14px; border-radius: 50%; }
+
+/* ---------- 5. Tip & empty state ---------- */
+.tip { display: flex; align-items: center; gap: 20px; padding: 20px 26px; background: var(--tint); border-radius: 14px; }
+.tip i { font-size: 2rem; color: var(--link); }
+.tip b { color: var(--link); }
+.tip p { font-size: .95rem; }
+.empty-state { text-align: center; padding: 60px 20px; }
+.empty-state i { font-size: 3.5rem; color: var(--purple-light); margin-bottom: 14px; }
+.empty-state p { color: var(--muted); margin: 8px 0 22px; }
+[hidden] { display: none !important; }
+
+/* ---------- 6. Responsive ---------- */
+@media (max-width: 1100px) {
+  .summary { flex-wrap: wrap; justify-content: center; }
+  .verdict { border: none; flex-basis: 300px; padding: 0; }
+  .exam-info { flex-basis: 100%; }
+  .charts { grid-template-columns: 1fr; }
+  .stat-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .stat-cards { grid-template-columns: 1fr; }
+  .verdict h2 { font-size: 1.6rem; }
+  .exam-info li { grid-template-columns: 24px 90px 1fr; }
+}
+
+.line-chart { color: var(--purple); }
+.line-chart .grid-line { stroke: var(--border); }

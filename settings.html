@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Settings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html" class="active"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>You're doing great. Keep going!</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search for anything...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" id="topAvatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span id="topName" data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <div class="page-head">
+        <i class="fa-solid fa-gear" id="headIcon"></i>
+        <div><h1 id="headTitle">Settings</h1><p id="headSub"></p></div>
+      </div>
+
+      <div class="set-layout">
+
+        <nav class="card subnav" id="subnav">
+          <button data-go="account"><i class="fa-solid fa-user"></i>Account Settings</button>
+          <button data-go="notifications"><i class="fa-solid fa-bell"></i>Notifications</button>
+          <button data-go="appearance"><i class="fa-solid fa-palette"></i>Appearance</button>
+          <button data-go="privacy"><i class="fa-solid fa-shield-halved"></i>Privacy &amp; Security</button>
+          <button data-go="data"><i class="fa-solid fa-download"></i>Data &amp; Downloads</button>
+          <button data-go="about"><i class="fa-solid fa-circle-info"></i>About</button>
+        </nav>
+
+        <div class="panels">
+
+          <!-- ===== ACCOUNT (overview) ===== -->
+          <section class="panel" data-section="account">
+            <div class="card">
+              <div class="card-head">
+                <h3><i class="fa-solid fa-user"></i>Account Settings</h3>
+                <a href="profile.html" class="btn-sm"><i class="fa-solid fa-pen"></i> Edit Profile</a>
+              </div>
+              <div class="acct">
+                <div class="acct-avatar" id="acctAvatar"><i class="fa-solid fa-user"></i></div>
+                <dl class="details" id="acctDetails"></dl>
+              </div>
+            </div>
+            <div class="mini-grid">
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-bell"></i>Notification Settings</h3><ul class="rows" id="miniNotif"></ul></div>
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-palette"></i>Appearance</h3><ul class="rows" id="miniTheme"></ul></div>
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-shield-halved"></i>Privacy &amp; Security</h3><ul class="rows" id="miniPrivacy"></ul></div>
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-download"></i>Data &amp; Downloads</h3>
+                <ul class="rows">
+                  <li><i class="fa-solid fa-file-lines"></i><div><b>Download Exam Results</b><small>Get a copy of your results as a spreadsheet.</small></div><button class="btn-sm solid" data-dl="results">Download</button></li>
+                  <li><i class="fa-solid fa-file-lines"></i><div><b>Download Study Materials</b><small>Get your practice questions.</small></div><button class="btn-sm solid" data-dl="materials">Download</button></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- ===== NOTIFICATIONS ===== -->
+          <section class="panel" data-section="notifications">
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-bell"></i>Notification Preferences</h3><p class="hint">Turn on or off the types of notifications you want to receive.</p><ul class="rows" id="notifList"></ul></div>
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-envelope"></i>Email Notifications</h3><p class="hint">Choose which notifications you want to receive via email.</p><ul class="rows" id="emailList"></ul></div>
+            <div class="note"><i class="fa-solid fa-circle-info"></i><p><b>Note:</b> You can change these settings anytime. Changes are saved automatically.</p></div>
+            <div class="save-bar"><button class="btn" data-save><i class="fa-regular fa-floppy-disk"></i> Save Changes</button></div>
+          </section>
+
+          <!-- ===== APPEARANCE ===== -->
+          <section class="panel" data-section="appearance">
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-palette"></i>Theme Mode</h3><p class="hint">Choose how the website should look.</p>
+              <div class="theme-cards" id="themeCards"></div></div>
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-eye-dropper"></i>Accent Color</h3><p class="hint">Choose your favorite accent color.</p>
+              <div class="swatches" id="swatches"></div></div>
+            <div class="two-col">
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-font"></i>Font Size</h3><p class="hint">Adjust the size of text on the site.</p>
+                <div class="seg-group">
+                  <label class="seg"><input type="radio" name="fs" data-setting="fontSize" value="small"><span>Small</span></label>
+                  <label class="seg"><input type="radio" name="fs" data-setting="fontSize" value="normal"><span>Normal</span></label>
+                  <label class="seg"><input type="radio" name="fs" data-setting="fontSize" value="large"><span>Large</span></label>
+                </div></div>
+              <div class="card"><h3 class="mini-title"><i class="fa-solid fa-table-cells-large"></i>Layout Density</h3><p class="hint">Choose how compact or spacious the layout is.</p>
+                <div class="seg-group">
+                  <label class="seg"><input type="radio" name="ld" data-setting="density" value="compact"><span>Compact</span></label>
+                  <label class="seg"><input type="radio" name="ld" data-setting="density" value="spacious"><span>Spacious</span></label>
+                </div></div>
+            </div>
+            <div class="note"><i class="fa-solid fa-circle-info"></i><p><b>Note:</b> Your appearance settings are saved automatically.</p></div>
+            <div class="save-bar"><button class="btn" data-save><i class="fa-regular fa-floppy-disk"></i> Save Changes</button></div>
+          </section>
+
+          <!-- ===== PRIVACY & SECURITY ===== -->
+          <section class="panel" data-section="privacy">
+            <div class="card big-row"><div class="big-icon"><i class="fa-solid fa-lock"></i></div>
+              <div class="grow"><h3>Account Security</h3><p class="hint">Manage your password and keep your account secure.</p></div>
+              <a href="profile.html" class="btn-sm"><i class="fa-solid fa-lock"></i> Change Password</a></div>
+            <div class="card big-row"><div class="big-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="grow"><h3>Two-Factor Authentication (2FA)</h3><p class="hint">Add an extra layer of protection to your account.</p>
+                <span class="pill" id="twoFAStatus"></span></div>
+              <button class="btn-sm solid" id="twoFABtn"></button></div>
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-eye"></i>Privacy Controls</h3><p class="hint">Control what information others can see and how your data is used.</p>
+              <ul class="rows" id="privacyList"></ul></div>
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-trash-can"></i>Data &amp; Account Controls</h3><p class="hint">Manage your data and account preferences.</p>
+              <ul class="rows">
+                <li><i class="fa-solid fa-download"></i><div><b>Download My Data</b><small>Get a copy of your exam results and activity history.</small></div><button class="btn-sm" data-dl="mydata"><i class="fa-solid fa-download"></i> Download</button></li>
+                <li><i class="fa-solid fa-trash-can"></i><div><b>Delete Account</b><small>Permanently delete your account and all data.</small></div><button class="btn-sm danger" id="deleteBtn"><i class="fa-solid fa-trash-can"></i> Delete Account</button></li>
+              </ul></div>
+            <div class="note"><i class="fa-solid fa-circle-info"></i><p>Your security and privacy are important to us. If you have any concerns, <a href="#">contact support</a>.</p></div>
+          </section>
+
+          <!-- ===== DATA & DOWNLOADS ===== -->
+          <section class="panel" data-section="data">
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-download"></i>Downloads</h3><p class="hint">Download your exam results and study materials.</p>
+              <ul class="rows">
+                <li><i class="fa-solid fa-chart-simple"></i><div><b>Exam Results</b><small>Every exam you have taken, as a spreadsheet (CSV).</small></div><button class="btn-sm solid" data-dl="results">Download</button></li>
+                <li><i class="fa-solid fa-book-open"></i><div><b>Study Materials</b><small>Practice questions with answers, as a text file.</small></div><button class="btn-sm solid" data-dl="materials">Download</button></li>
+                <li><i class="fa-solid fa-database"></i><div><b>All My Data</b><small>Profile, settings and exam history in one file (JSON).</small></div><button class="btn-sm solid" data-dl="mydata">Download</button></li>
+              </ul></div>
+            <div class="card"><h3 class="mini-title"><i class="fa-solid fa-broom"></i>Clear Data</h3><p class="hint">Remove your saved exam history from this browser.</p>
+              <button class="btn-sm danger" id="clearHistoryBtn"><i class="fa-solid fa-trash-can"></i> Clear Exam History</button></div>
+          </section>
+
+          <!-- ===== ABOUT ===== -->
+          <section class="panel" data-section="about">
+            <div class="card about-hero">
+              <div class="about-logo"><i class="fa-solid fa-graduation-cap"></i><b>Exam<span>Hub</span></b><small>Learn. Practice. Excel.</small></div>
+              <div><h2>Welcome to ExamHub!</h2>
+                <p>ExamHub is a modern online examination and learning platform designed to help Nigerian students prepare for JAMB and other important exams. Our goal is to make exam preparation easier, smarter and more effective.</p>
+                <p>With access to past questions, study resources and practice tests, ExamHub gives you the tools you need to study with confidence and achieve your dreams.</p></div>
+            </div>
+            <h3 class="about-h"><i class="fa-solid fa-star"></i>Our Key Features</h3>
+            <div class="feature-grid">
+              <div class="card"><i class="fa-solid fa-file-lines"></i><b>Practice Exams</b><small>Take realistic practice tests with instant results.</small></div>
+              <div class="card"><i class="fa-solid fa-book-open"></i><b>Study Resources</b><small>Access past questions, study notes and more.</small></div>
+              <div class="card"><i class="fa-solid fa-chart-simple"></i><b>Track Progress</b><small>Monitor your performance and identify weak areas.</small></div>
+              <div class="card"><i class="fa-solid fa-trophy"></i><b>Achieve More</b><small>Get ready for JAMB and other exams with confidence.</small></div>
+            </div>
+            <div class="impact">
+              <h3 class="about-h"><i class="fa-solid fa-chart-simple"></i>Our Impact</h3>
+              <div class="impact-row">
+                <div><i class="fa-solid fa-users"></i><strong>100K+</strong><small>Active Students</small></div>
+                <div><i class="fa-solid fa-circle-question"></i><strong>1M+</strong><small>Practice Questions</small></div>
+                <div><i class="fa-solid fa-trophy"></i><strong>95%+</strong><small>Student Satisfaction</small></div>
+                <div><i class="fa-solid fa-star"></i><strong>4.8/5</strong><small>Platform Rating</small></div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="card mv"><i class="fa-solid fa-handshake"></i><div><b>Our Mission</b><p>To provide accessible, reliable and effective exam preparation solutions for every Nigerian student.</p></div></div>
+              <div class="card mv"><i class="fa-solid fa-bullseye"></i><div><b>Our Vision</b><p>To be the leading online examination platform in Nigeria and beyond.</p></div></div>
+            </div>
+            <footer class="about-foot"><span>&copy; 2026 ExamHub. All rights reserved.</span><span><a href="#">Terms of Service</a> | <a href="#">Privacy Policy</a> | <a href="#">Contact Us</a></span></footer>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

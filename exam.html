@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Take Exam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/exam.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html" class="active"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>Your hard work today builds a brighter tomorrow.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <a href="dashboard.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- Exam info, timer, progress -->
+      <section class="card exam-header">
+        <div class="exam-title">
+          <div class="exam-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+          <div>
+            <h2 id="examTitle">JAMB UTME Practice Exam</h2>
+            <p id="examMeta"></p>
+          </div>
+        </div>
+        <div class="timer">
+          <i class="fa-regular fa-clock"></i>
+          <div><small>Time Remaining</small><strong id="timer">00:00:00</strong></div>
+        </div>
+        <div class="progress-box">
+          <small>Progress</small>
+          <div class="progress-row">
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+            <span id="progressText">0 / 0</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="exam-layout">
+
+        <!-- Question -->
+        <div class="question-col">
+          <section class="card question-card">
+            <div class="question-top">
+              <span class="q-badge" id="qBadge">Question 1 of 1</span>
+              <button class="bookmark-btn" id="bookmarkBtn"><i class="fa-regular fa-bookmark"></i> Bookmark</button>
+            </div>
+            <h3 class="q-text" id="qText"></h3>
+            <div class="options" id="options"></div>
+          </section>
+
+          <div class="exam-nav">
+            <button class="btn-outline" id="prevBtn"><i class="fa-solid fa-arrow-left"></i> Previous Question</button>
+            <button class="btn-outline" id="navigatorBtn"><i class="fa-solid fa-grip"></i> Question Navigator</button>
+            <button class="btn next-btn" id="nextBtn">Next Question <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Palette -->
+        <aside class="card palette" id="palette">
+          <h3><i class="fa-solid fa-table-cells-large"></i> Question Palette</h3>
+          <ul class="legend">
+            <li><span class="dot answered"></span>Answered</li>
+            <li><span class="dot current"></span>Current</li>
+            <li><span class="dot"></span>Not Answered</li>
+          </ul>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <button class="end-btn" id="endBtn"><i class="fa-solid fa-list-check"></i> End Exam</button>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/exam.js"></script>
+</body>
+</html>

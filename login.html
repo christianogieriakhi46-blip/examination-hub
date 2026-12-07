@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Log In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <div class="container">
+
+    <section class="left-panel">
+      <div class="brand">
+        <i class="fa-solid fa-graduation-cap brand-icon"></i>
+        <div>
+          <h2 class="brand-name">Exam<span>Hub</span></h2>
+          <p class="brand-tagline">Learn. Practice. Excel.</p>
+        </div>
+      </div>
+
+      <h1 class="headline">Your <span>Success,</span><br>Our Priority</h1>
+      <p class="intro">Prepare for JAMB and other exams with confidence. Access quality study materials and practice tests.</p>
+      <div class="divider"></div>
+
+      <ul class="features">
+        <li><i class="fa-solid fa-square-check"></i>Practice Exams</li>
+        <li><i class="fa-solid fa-book-open"></i>Study Resources</li>
+        <li><i class="fa-solid fa-chart-simple"></i>Track Progress</li>
+        <li><i class="fa-solid fa-trophy"></i>Achieve More</li>
+      </ul>
+
+      <p class="slogan">Dream Big... Score High!</p>
+    </section>
+
+    <section class="right-panel">
+      <div class="login-card">
+        <h2>Welcome Back!</h2>
+        <p class="subtext">Log in to continue your learning journey</p>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope"></i>
+              <input type="email" id="email" placeholder="Email Address" autocomplete="email">
+            </div>
+            <small class="error" id="emailError"></small>
+          </div>
+
+          <div class="field">
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+              <button type="button" class="toggle" id="togglePassword" aria-label="Show password">
+                <i class="fa-regular fa-eye-slash"></i>
+              </button>
+            </div>
+            <small class="error" id="passwordError"></small>
+          </div>
+
+          <div class="options">
+            <label class="remember"><input type="checkbox" id="remember"> Remember Me</label>
+            <a href="#" class="link">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="login-btn"><i class="fa-solid fa-right-to-bracket"></i> Log In</button>
+        </form>
+
+        <div class="or"><span>OR</span></div>
+
+        <div class="social">
+          <button type="button" class="social-btn" id="googleBtn"><i class="fa-brands fa-google g"></i> Continue with Google</button>
+          <button type="button" class="social-btn"><i class="fa-brands fa-microsoft m"></i> Continue with Microsoft</button>
+        </div>
+
+        <p class="auth-msg" id="authMsg" hidden></p>
+
+        <p class="signup">Don't have an account? <a href="#" class="link">Sign Up</a></p>
+      </div>
+    </section>
+
+  </div>
+  <script src="js/login.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="js/google-login.js"></script>
+</body>
+</html>

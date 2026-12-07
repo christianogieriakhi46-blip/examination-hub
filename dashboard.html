@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html" class="active"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-regular fa-file-lines"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>You're doing great. Keep going!</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="Search for exams or subjects...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="dash">
+
+        <div class="col">
+          <section class="card hero">
+            <div>
+              <h1>Welcome back,<br><span><span data-user-name>John Jatto</span>!</span></h1>
+              <p>Keep studying and take your next exam.</p>
+              <a href="exam.html" class="btn"><i class="fa-solid fa-play"></i> Take an Exam</a>
+            </div>
+            <i class="fa-solid fa-clipboard-list hero-art"></i>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h3><i class="fa-regular fa-calendar-days"></i>Upcoming Exams</h3>
+              <a href="exam.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="exam-item">
+              <div class="date-badge"><div class="month">NOV</div><div class="day">15</div></div>
+              <div class="exam-info">
+                <h4>JAMB UTME Practice Exam</h4>
+                <p>Mathematics &bull; 60 Questions &bull; 1 Hour</p>
+                <p class="time"><i class="fa-regular fa-clock"></i>Starts: 10:00 AM</p>
+              </div>
+              <a href="exam.html" class="btn">Start Exam</a>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h3><i class="fa-solid fa-layer-group"></i>Subjects</h3>
+              <a href="past-questions.html" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="subjects" id="subjects">
+              <a href="exam.html?subject=Mathematics" class="subject blue"><i class="fa-solid fa-calculator"></i>Mathematics</a>
+              <a href="exam.html?subject=English" class="subject green"><i class="fa-solid fa-book-open"></i>English</a>
+              <a href="exam.html?subject=Physics" class="subject purple"><i class="fa-solid fa-atom"></i>Physics</a>
+              <a href="exam.html?subject=Chemistry" class="subject orange"><i class="fa-solid fa-flask"></i>Chemistry</a>
+              <a href="exam.html?subject=Biology" class="subject green"><i class="fa-solid fa-leaf"></i>Biology</a>
+              <a href="exam.html?subject=Government" class="subject blue"><i class="fa-solid fa-landmark"></i>Government</a>
+              <a href="exam.html?subject=History" class="subject purple"><i class="fa-solid fa-scroll"></i>History</a>
+              <a href="exam.html?subject=Economics" class="subject orange"><i class="fa-solid fa-chart-line"></i>Economics</a>
+            </div>
+          </section>
+        </div>
+
+        <div class="col">
+          <section class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-chart-simple"></i>Your Stats</h3></div>
+            <div class="stats-row">
+              <div class="stat"><div class="stat-icon" style="background:#6a3be8"><i class="fa-solid fa-check"></i></div><strong>85%</strong><small>Best Score</small></div>
+              <div class="stat"><div class="stat-icon" style="background:#2f7df6"><i class="fa-solid fa-trophy"></i></div><strong>12</strong><small>Exams Taken</small></div>
+              <div class="stat"><div class="stat-icon" style="background:#1fa35c"><i class="fa-solid fa-star"></i></div><strong>#1,245</strong><small>Rank</small></div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-bolt"></i>Quick Access</h3></div>
+            <div class="quick">
+              <a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a>
+              <a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Materials</a>
+              <a href="results.html"><i class="fa-solid fa-chart-simple"></i>View Results</a>
+              <a href="#"><i class="fa-solid fa-circle-question"></i>FAQs</a>
+            </div>
+          </section>
+
+          <section class="card updates">
+            <h3><i class="fa-solid fa-bullhorn"></i>Latest Updates</h3>
+            <p>JAMB 2026 registration is ongoing. Prepare well and ace your exam!</p>
+            <a href="#">Read More <i class="fa-solid fa-arrow-right"></i></a>
+          </section>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

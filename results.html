@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/results.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html" class="active"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>You're doing great. Keep going!</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" placeholder="Search for exams or subjects...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <a href="dashboard.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+
+      <!-- Shown when there is no saved result -->
+      <section class="card empty-state" id="emptyState" hidden>
+        <i class="fa-regular fa-clipboard"></i>
+        <h2>No results yet</h2>
+        <p>Take an exam and your score will show up here.</p>
+        <a href="exam.html" class="btn"><i class="fa-solid fa-play"></i> Take an Exam</a>
+      </section>
+
+      <div id="resultsView" hidden>
+
+        <!-- Summary -->
+        <section class="card summary">
+          <div class="ring">
+            <svg viewBox="0 0 220 220">
+              <circle cx="110" cy="110" r="90" class="ring-bg"/>
+              <circle cx="110" cy="110" r="90" class="ring-fill" id="ringFill"/>
+            </svg>
+            <div class="ring-text"><strong id="ringPercent">0%</strong><small>Your Score</small></div>
+          </div>
+
+          <div class="verdict">
+            <div class="verdict-icon" id="verdictIcon"><i class="fa-solid fa-check"></i></div>
+            <h2 id="verdictTitle"></h2>
+            <p id="verdictText"></p>
+            <a href="exam.html" class="btn"><i class="fa-solid fa-rotate"></i> Take Another Exam</a>
+          </div>
+
+          <ul class="exam-info">
+            <li><i class="fa-solid fa-clipboard-list"></i><span>Exam Title</span><b id="infoTitle"></b></li>
+            <li><i class="fa-solid fa-book-open"></i><span>Subject</span><b id="infoSubject"></b></li>
+            <li><i class="fa-regular fa-calendar-check"></i><span>Date Taken</span><b id="infoDate"></b></li>
+            <li><i class="fa-regular fa-clock"></i><span>Time Taken</span><b id="infoTime"></b></li>
+          </ul>
+        </section>
+
+        <!-- Four numbers -->
+        <section class="stat-cards">
+          <div class="card stat-card"><div class="s-icon green"><i class="fa-solid fa-check"></i></div><div><small>Correct Answers</small><strong id="sCorrect"></strong></div></div>
+          <div class="card stat-card"><div class="s-icon red"><i class="fa-solid fa-xmark"></i></div><div><small>Wrong Answers</small><strong id="sWrong"></strong></div></div>
+          <div class="card stat-card"><div class="s-icon grey"><i class="fa-solid fa-minus"></i></div><div><small>Not Attempted</small><strong id="sSkipped"></strong></div></div>
+          <div class="card stat-card"><div class="s-icon gold"><i class="fa-solid fa-trophy"></i></div><div><small>Total Score</small><strong class="purple" id="sScore"></strong></div></div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts">
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-chart-simple"></i>Performance Overview</h3></div>
+            <svg class="line-chart" id="lineChart" viewBox="0 0 600 270"></svg>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3><i class="fa-solid fa-file-lines"></i>Detailed Breakdown</h3></div>
+            <div class="breakdown">
+              <div class="donut">
+                <svg viewBox="0 0 200 200" id="donut">
+                  <circle cx="100" cy="100" r="70" class="donut-bg"/>
+                </svg>
+                <div class="ring-text"><strong id="donutPercent">0%</strong><small>Score</small></div>
+              </div>
+              <ul class="legend-list">
+                <li><span class="dot" style="background:#1fa35c"></span>Correct<b id="lCorrect"></b></li>
+                <li><span class="dot" style="background:#e5303f"></span>Wrong<b id="lWrong"></b></li>
+                <li><span class="dot" style="background:#d4d2e6"></span>Not Attempted<b id="lSkipped"></b></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="tip">
+          <i class="fa-regular fa-lightbulb"></i>
+          <div><b>Study Tip:</b><p id="tipText"></p></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="js/questions.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

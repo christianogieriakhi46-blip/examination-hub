@@ -1,0 +1,54 @@
+/* =========================================================
+   logout.css: Logout page only.
+   Contents: 1. Card  2. Illustration  3. Buttons  4. Responsive
+   ========================================================= */
+
+/* ---------- 1. Card ---------- */
+.logout-card { max-width: 1100px; margin: 10px auto 0; padding: 40px 30px 50px; text-align: center; }
+.logout-card h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 12px; }
+.logout-card p { max-width: 640px; margin: 0 auto 28px; color: var(--muted); font-size: 1.15rem; line-height: 1.55; }
+[hidden] { display: none !important; }
+
+.page-foot { padding: 26px 20px; text-align: center; font-size: .9rem; color: var(--text); }
+.main { display: flex; flex-direction: column; }
+.main .content { flex: 1; }
+
+/* ---------- 2. Illustration (built from plain CSS shapes) ---------- */
+.illus { position: relative; width: 360px; max-width: 100%; height: 230px; margin: 0 auto 24px; }
+.blob { position: absolute; inset: 0 10px 8px; background: var(--tint); border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%; }
+.ground { position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--purple); border-radius: 3px; }
+.frame { position: absolute; right: 66px; bottom: 9px; width: 118px; height: 180px; background: var(--surface); border: 7px solid var(--purple-dark); border-left: none; border-radius: 4px 6px 0 0; }
+.door {
+  position: absolute; right: 100px; bottom: 6px; width: 98px; height: 190px;
+  display: grid; place-items: center;
+  background: linear-gradient(160deg, var(--purple-light), var(--purple) 55%, var(--purple-dark));
+  border-radius: 4px; transform: perspective(300px) rotateY(-24deg); transform-origin: left center;
+  box-shadow: 6px 0 14px rgba(0, 0, 0, .18);
+}
+.door span { width: 46px; height: 46px; display: grid; place-items: center; background: rgba(255, 255, 255, .28); border-radius: 50%; color: #fff; font-size: 1.4rem; }
+.plant { position: absolute; left: 70px; bottom: 52px; font-size: 3.6rem; color: var(--purple); }
+.pot { position: absolute; left: 70px; bottom: 9px; width: 46px; height: 48px; background: var(--purple-dark); border-radius: 4px 4px 12px 12px; clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); }
+
+/* ---------- 3. Buttons ---------- */
+.actions { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; }
+.out-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-width: 240px; padding: 20px 28px;
+  border: 2px solid var(--purple); border-radius: 36px;
+  font-size: 1.3rem; font-weight: 500;
+  transition: background .2s;
+}
+.out-btn.outline { background: var(--surface); color: var(--link); }
+.out-btn.outline:hover { background: var(--lavender); }
+.out-btn.solid { background: var(--purple); color: #fff; }
+.out-btn.solid:hover { background: var(--purple-dark); }
+.done-icon { width: 90px; height: 90px; margin: 10px auto 22px; display: grid; place-items: center; background: #1fa35c; color: #fff; border-radius: 50%; font-size: 2.6rem; }
+#doneView .out-btn { min-width: 0; margin-top: 4px; }
+
+/* ---------- 4. Responsive ---------- */
+@media (max-width: 600px) {
+  .logout-card h1 { font-size: 1.6rem; }
+  .logout-card p { font-size: 1rem; }
+  .out-btn { width: 100%; min-width: 0; font-size: 1.1rem; padding: 16px; }
+  .illus { transform: scale(.85); margin-bottom: 0; }
+}

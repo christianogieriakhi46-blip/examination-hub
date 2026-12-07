@@ -1,0 +1,63 @@
+/* =========================================================
+   components.css: reusable pieces (cards, buttons, switch, modal, toast).
+   Used by dashboard and every later page.
+   ========================================================= */
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card-head h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; }
+.card-head h3 i { color: var(--link); }
+.view-all { color: var(--link); font-size: .9rem; font-weight: 500; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 26px; border: none; border-radius: 30px;
+  background: var(--purple); color: #fff;
+  font-size: 1rem; font-weight: 500;
+}
+.btn:hover { background: var(--purple-dark); }
+
+/* ---------- Modal & toast ---------- */
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(13, 11, 58, .55); padding: 20px; }
+.modal[hidden], .toast[hidden] { display: none; }
+.modal-box { position: relative; width: 100%; max-width: 440px; padding: 30px; background: var(--surface); border-radius: 18px; }
+.modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 1.3rem; color: var(--muted); }
+.modal-box h3 { font-size: 1.3rem; margin-bottom: 16px; padding-right: 24px; }
+.modal-info { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
+.modal-info b { display: inline-block; width: 110px; color: var(--muted); font-weight: 500; }
+.modal-note { color: var(--muted); font-size: .9rem; margin-bottom: 18px; }
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 60;
+  padding: 14px 24px; background: var(--navy); color: #fff; border-radius: 12px; font-size: .95rem;
+}
+
+.modal-list { margin: 0 0 18px 20px; display: grid; gap: 6px; font-size: .95rem; }
+
+/* ---------- Small buttons ---------- */
+.btn-sm {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 8px;
+  font-size: .95rem; font-weight: 500;
+  border: 1.5px solid var(--purple); background: var(--surface); color: var(--link);
+}
+.btn-sm:hover { background: var(--lavender); }
+.btn-sm.solid { background: var(--purple); color: #fff; }
+.btn-sm.solid:hover { background: var(--purple-dark); }
+.btn-sm.danger { color: #d32f2f; border-color: #f0a5a5; }
+.btn-sm.danger:hover { background: #fdeaea; }
+
+/* ---------- Toggle switch ---------- */
+.switch { position: relative; width: 54px; height: 30px; flex-shrink: 0; }
+.switch input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; }
+.switch span { position: absolute; inset: 0; background: #c9c7dc; border-radius: 30px; transition: background .2s; }
+.switch span::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+  background: #fff; border-radius: 50%; transition: transform .2s;
+}
+.switch input:checked + span { background: var(--purple); }
+.switch input:checked + span::after { transform: translateX(24px); }
+.switch input:focus-visible + span { outline: 2px solid var(--purple-light); outline-offset: 2px; }

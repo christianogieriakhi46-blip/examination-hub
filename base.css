@@ -1,0 +1,57 @@
+/* =========================================================
+   base.css: design tokens + reset. Load this FIRST on every page.
+   ========================================================= */
+
+:root {
+  /* Colors */
+  --navy: #0d0b3a;
+  --navy-deep: #2a1a7a;
+  --navy-card: #1d1a62;
+  --purple: #5b21f0;
+  --purple-dark: #4a16d4;
+  --purple-light: #7c4dff;
+  --lavender: #ecebfb;
+  --surface: #ffffff;       /* cards, top bar, inputs */
+  --tint: #e8e5fc;          /* soft purple panels */
+  --tint-strong: #dedaf8;   /* stronger purple panels */
+  --tint-soft: #f8f7ff;     /* very light panels */
+  --link: var(--purple);    /* purple used as text / icon color */
+  --text: #120f3d;
+  --muted: #5d5a8a;
+  --border: #e3e1f4;
+  --border-strong: #d9d6f0;
+  --bg: #f6f5fd;
+  --error: #d92d4b;
+
+  /* Layout */
+  --sidebar-w: 230px;
+}
+
+/* Dark theme: switched on by theme.js (data-theme on <html>) */
+:root[data-theme="dark"] {
+  --bg: #0e0c2b;
+  --surface: #171546;
+  --text: #ecebff;
+  --muted: #a9a6d6;
+  --border: #2b2870;
+  --border-strong: #3a3688;
+  --lavender: #24215a;
+  --tint: #262360;
+  --tint-strong: #312d7a;
+  --tint-soft: #1d1b50;
+  --link: #a58cff;
+  color-scheme: dark;
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; color: var(--text); background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { color: var(--text); }
+select option { background: var(--surface); color: var(--text); }
+
+/* Phones: let grid children shrink instead of pushing the page wider than the screen */
+html { -webkit-text-size-adjust: 100%; }
+.dash > *, .exam-layout > *, .res-layout > *, .profile-grid > *, .set-layout > *,
+.charts > *, .mini-grid > *, .two-col > *, .question-col > * { min-width: 0; }

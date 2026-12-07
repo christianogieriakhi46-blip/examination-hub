@@ -1,0 +1,89 @@
+/* =========================================================
+   dashboard.css: dashboard page only (needs base, layout, components).
+   Contents: 1. Grid  2. Hero  3. Stats  4. Upcoming  5. Subjects
+             6. Quick access  7. Updates  8. Responsive
+   ========================================================= */
+
+/* ---------- 1. Grid ---------- */
+.dash { display: grid; grid-template-columns: 1.75fr 1fr; gap: 22px; align-items: start; }
+.col { display: flex; flex-direction: column; gap: 22px; }
+
+/* ---------- 2. Hero ---------- */
+.hero {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--tint-strong); border: none; padding: 30px 34px;
+}
+.hero h1 { font-size: 2.4rem; line-height: 1.15; }
+.hero h1 span { color: var(--link); }
+.hero p { margin: 12px 0 22px; color: var(--muted); font-size: 1.05rem; }
+.hero-art { font-size: 8rem; color: var(--text); opacity: .9; }
+
+/* ---------- 3. Stats ---------- */
+.stats-row { display: flex; }
+.stat { flex: 1; text-align: center; padding: 6px 4px; }
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat-icon {
+  width: 56px; height: 56px; margin: 0 auto 10px;
+  display: grid; place-items: center;
+  border-radius: 50%; color: #fff; font-size: 1.4rem;
+}
+.stat strong { display: block; font-size: 1.7rem; line-height: 1.2; }
+.stat small { color: var(--muted); font-size: .85rem; }
+
+/* ---------- 4. Upcoming ---------- */
+.exam-item {
+  display: flex; align-items: center; gap: 20px;
+  padding: 14px; background: var(--tint-soft); border-radius: 14px;
+}
+.date-badge { width: 76px; text-align: center; border-radius: 10px; overflow: hidden; background: var(--surface); flex-shrink: 0; }
+.date-badge .month { background: var(--purple); color: #fff; padding: 6px 0; font-weight: 600; letter-spacing: 1px; }
+.date-badge .day { padding: 6px 0; font-size: 1.9rem; font-weight: 700; }
+.exam-info { flex: 1; }
+.exam-info h4 { font-size: 1.15rem; }
+.exam-info p { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+.exam-info .time i { color: var(--link); margin-right: 6px; }
+
+/* ---------- 5. Subjects ---------- */
+.subjects { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.subject {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 20px 8px; border-radius: 12px;
+  font-weight: 500; font-size: .95rem;
+  transition: transform .15s;
+}
+.subject:hover { transform: translateY(-3px); }
+.subject i { font-size: 1.8rem; }
+.subject.blue   { background: #dbe8fb; color: #1d3a8a; }
+.subject.green  { background: #d9f3e3; color: #14663a; }
+.subject.purple { background: #e4dcfa; color: #3b2a9e; }
+.subject.orange { background: #fde6cf; color: #9a4a0b; }
+.subject.hidden { display: none; }
+
+/* ---------- 6. Quick access ---------- */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.quick a {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 8px; background: var(--lavender); border-radius: 12px;
+  font-weight: 500; font-size: .9rem; text-align: center;
+}
+.quick a i { font-size: 1.4rem; color: var(--link); }
+.quick a:hover { background: var(--tint-strong); }
+
+/* ---------- 7. Updates ---------- */
+.updates { background: var(--navy); color: #fff; border: none; padding: 24px; }
+.updates h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.updates p { line-height: 1.6; margin-bottom: 26px; }
+.updates a { color: var(--purple-light); font-weight: 500; }
+
+/* ---------- 8. Responsive ---------- */
+@media (max-width: 1100px) {
+  .dash { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 24px 20px; }
+  .hero h1 { font-size: 1.8rem; }
+  .hero-art { display: none; }
+  .subjects { grid-template-columns: repeat(2, 1fr); }
+  .exam-item { flex-wrap: wrap; }
+  .exam-item .btn { width: 100%; justify-content: center; }
+}

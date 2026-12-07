@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExamHub | Study Resources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/study-resources.css">
+  <script src="js/theme.js"></script>
+  <script src="js/user.js" defer></script>
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i><span>Exam<b>Hub</b></span></div>
+    <ul class="nav">
+      <li><a href="dashboard.html"><i class="fa-solid fa-house"></i>Dashboard</a></li>
+      <li><a href="exam.html"><i class="fa-solid fa-play"></i>Take Exam</a></li>
+      <li><a href="past-questions.html"><i class="fa-solid fa-file-lines"></i>Past Questions</a></li>
+      <li><a href="results.html"><i class="fa-solid fa-chart-simple"></i>Results</a></li>
+      <li><a href="study-resources.html" class="active"><i class="fa-solid fa-book-open"></i>Study Resources</a></li>
+      <li><a href="profile.html"><i class="fa-solid fa-user"></i>Profile</a></li>
+      <li><a href="settings.html"><i class="fa-solid fa-gear"></i>Settings</a></li>
+      <li><a href="logout.html"><i class="fa-solid fa-right-from-bracket"></i>Logout</a></li>
+    </ul>
+    <div class="aim-card">
+      <i class="fa-solid fa-trophy"></i>
+      <h4>Aim Higher!</h4>
+      <p>Your hard work today builds a brighter tomorrow.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="searchInput" placeholder="Search for resources...">
+      </div>
+      <div class="top-actions">
+        <a href="#" class="bell" aria-label="Notifications"><i class="fa-regular fa-bell"></i><span class="badge">2</span></a>
+        <div class="user"><div class="avatar" data-user-avatar><i class="fa-solid fa-user"></i></div><span data-user-name>John Jatto</span><i class="fa-solid fa-chevron-down"></i></div>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <section class="banner">
+        <div class="banner-text">
+          <h1>Study Resources</h1>
+          <p>Get the best study materials to prepare and excel in your exams.</p>
+          <button class="explore-btn" id="exploreBtn"><i class="fa-solid fa-book-open"></i> Explore Resources <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="books" aria-hidden="true">
+          <div class="book b1"></div><div class="book b2"></div><div class="book b3"></div>
+        </div>
+      </section>
+
+      <div class="res-layout" id="resourcesArea">
+
+        <div>
+          <nav class="res-tabs" id="tabs"></nav>
+          <section class="res-grid" id="grid"></section>
+        </div>
+
+        <aside class="side">
+          <section class="card">
+            <h3 class="side-title"><i class="fa-solid fa-star"></i> Quick Links</h3>
+            <ul class="quick-links" id="quickLinks"></ul>
+          </section>
+
+          <section class="card tip-card">
+            <h3 class="side-title"><i class="fa-regular fa-lightbulb"></i> Study Tip</h3>
+            <p id="tipText"></p>
+            <a href="exam.html" class="btn">Start Practicing <i class="fa-solid fa-arrow-right"></i></a>
+          </section>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="modalTitle"></h3>
+      <p class="modal-note" id="modalIntro"></p>
+      <ul class="modal-list" id="modalList"></ul>
+    </div>
+  </div>
+
+  <script src="js/study-resources.js"></script>
+</body>
+</html>
